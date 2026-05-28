@@ -83,3 +83,20 @@
     @apply inline-flex items-center justify-center rounded-full border border-[#bdb3a1] bg-transparent px-5 py-3 text-sm font-semibold text-[#314438] transition hover:border-[#7c8f79] hover:bg-[#f3eee4];
   }
 }
+
+@layer utilities {
+  @keyframes slide-in-from-top {
+    from {
+      opacity: 0;
+      transform: translateY(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-slide-in-from-top {
+    animation: slide-in-from-top 0.3s ease-out;
+  }
+}

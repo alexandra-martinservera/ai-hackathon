@@ -14,6 +14,8 @@ export default function BarcodeScanner({
 }: BarcodeScannerProps) {
   const scannerRef = useRef<Html5Qrcode | null>(null);
   const isScanning = useRef(false);
+  const isStopping = useRef(false);
+  const hasScanned = useRef(false);
 
   useEffect(() => {
     if (!isActive) {
@@ -21,8 +23,11 @@ export default function BarcodeScanner({
       return;
     }
 
+    // Reset scan flag when starting new scan
+    hasScanned.current = false;
+
     const startScanner = async () => {
-      if (isScanning.current) return;
+      if (isScanning.current || isStopping.current) return;
 
       try {
         const scanner = new Html5Qrcode('reader', {
@@ -44,9 +49,17 @@ export default function BarcodeScanner({
             fps: 10,
             qrbox: { width: 300, height: 200 },
           },
-          (decodedText: string) => {
+          async (decodedText: string) => {
+            // Prevent multiple scans
+            if (hasScanned.current) {
+              return;
+            }
+            hasScanned.current = true;
+            
+            // Stop scanner first to prevent multiple scans
+            await stopScanner();
+            // Then trigger callback
             onScanSuccess(decodedText);
-            stopScanner();
           },
           (errorMessage: string) => {
             // Ignore frequent scan errors
@@ -59,6 +72,8 @@ export default function BarcodeScanner({
         isScanning.current = true;
       } catch (error) {
         console.error('Error starting scanner:', error);
+        isScanning.current = false;
+        isStopping.current = false;
         if (onScanError) {
           onScanError('Failed to start camera. Please check permissions.');
         }
@@ -73,13 +88,17 @@ export default function BarcodeScanner({
   }, [isActive, onScanSuccess, onScanError]);
 
   const stopScanner = async () => {
-    if (scannerRef.current && isScanning.current) {
+    if (scannerRef.current && isScanning.current && !isStopping.current) {
+      isStopping.current = true;
       try {
         await scannerRef.current.stop();
         scannerRef.current.clear();
-        isScanning.current = false;
       } catch (error) {
         console.error('Error stopping scanner:', error);
+      } finally {
+        isScanning.current = false;
+        isStopping.current = false;
+        hasScanned.current = false;
       }
     }
   };

@@ -12,7 +12,7 @@ const MOCK_PRODUCTS: Record<string, DabasProduct> = {
         brand: 'Martin Olsson',
         manufacturer: 'Martin & Servera AB',
         imageUrl: 'https://dabas.blob.core.windows.net/media/martin-servera/286757_01.jpg',
-        category: 'Kaffe, hela bönor - Espresso',
+        category: '10460',
         netContent: '500g',
     },
     '07321572867574': {
@@ -22,7 +22,7 @@ const MOCK_PRODUCTS: Record<string, DabasProduct> = {
         brand: 'Martin Olsson',
         manufacturer: 'Martin & Servera AB',
         imageUrl: 'https://dabas.blob.core.windows.net/media/martin-servera/286757_01.jpg',
-        category: 'Kaffe, hela bönor - Espresso',
+        category: '10460',
         netContent: '500g',
     },
     '7310350117314': {
@@ -64,7 +64,7 @@ export async function fetchProductByGTIN(gtin: string): Promise<DabasProduct> {
     // Use mock data if API credentials not configured
     if (USE_MOCK_DATA) {
         console.log('Using mock data (set USE_MOCK_DATA = false to use real API)');
-        await new Promise(resolve => setTimeout(resolve, 500)); // Simulate API delay
+        await new Promise(resolve => setTimeout(resolve, 300)); // Simulate API delay
         return getMockProduct(gtin);
     }
 
@@ -75,8 +75,13 @@ export async function fetchProductByGTIN(gtin: string): Promise<DabasProduct> {
         // TODO: Replace with your actual Dabas API credentials
         const apiKey = import.meta.env.VITE_DABAS_API_KEY || 'YOUR_API_KEY_HERE';
 
+        // Add timeout to prevent hanging
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 10000); // 10 second timeout
+
         const response = await fetch(url, {
             method: 'GET',
+            signal: controller.signal,
             headers: {
                 'Accept': 'application/json',
                 'Authorization': `Bearer ${apiKey}`,
@@ -84,6 +89,8 @@ export async function fetchProductByGTIN(gtin: string): Promise<DabasProduct> {
                 // 'Authorization': `Basic ${btoa('username:password')}`,
             },
         });
+
+        clearTimeout(timeoutId);
 
         console.log('Response status:', response.status);
         console.log('Response ok:', response.ok);

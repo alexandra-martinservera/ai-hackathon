@@ -1,7 +1,11 @@
 import { useArticle } from '../ArticleContext';
 
-export function PublishStatus() {
-  const { publishStatus, draft } = useArticle();
+interface PublishStatusProps {
+  onPublishSuccess?: (articleName: string) => void;
+}
+
+export function PublishStatus({ onPublishSuccess }: PublishStatusProps) {
+  const { publishStatus, draft, resetDraft } = useArticle();
 
   if (!draft.category) {
     return null;
@@ -9,7 +13,12 @@ export function PublishStatus() {
 
   const handlePublish = () => {
     if (publishStatus.isReady) {
-      alert(`Artikeln "${draft.artikelnamn}" ar nu publiceringsklar!\n\nLeverantorens artikelnummer: ${draft.leverantorsArtikelnummer}\n\nNasta steg skulle vara att skicka denna till e-handelsplattformen.`);
+      const articleName = draft.artikelnamn;
+      if (onPublishSuccess) {
+        onPublishSuccess(articleName);
+      }
+      // Reset the form after publishing
+      resetDraft();
     }
   };
 

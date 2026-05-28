@@ -3,10 +3,6 @@ import { useArticle } from '../ArticleContext';
 export function ArticleDraftForm() {
   const { draft, updateDraft } = useArticle();
 
-  if (!draft.category) {
-    return null;
-  }
-
   return (
     <div className="ms-card">
       <p className="ms-card-kicker">Steg 2</p>
@@ -14,10 +10,13 @@ export function ArticleDraftForm() {
         <div>
           <h2 className="ms-card-title text-[30px]">Artikelinformation</h2>
           <p className="ms-card-copy mt-2 max-w-2xl">
-            Fyll i samma produktdetaljer som ska kunna leva pa produktsidan: namn, beskrivning, forpackning och ursprung.
+            {draft.category 
+              ? 'Fyll i samma produktdetaljer som ska kunna leva pa produktsidan: namn, beskrivning, forpackning och ursprung.'
+              : 'Välj en kategori ovan eller skanna en produkt för att börja.'
+            }
           </p>
         </div>
-        <span className="ms-chip">{draft.categoryDisplayName || draft.category}</span>
+        {draft.categoryDisplayName && <span className="ms-chip">{draft.categoryDisplayName}</span>}
       </div>
 
       <div className="space-y-6">

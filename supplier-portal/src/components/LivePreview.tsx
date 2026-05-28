@@ -218,7 +218,7 @@ export function LivePreview() {
                 </section>
               )}
 
-              <section>
+              {/* <section>
                 <div className="mb-4 flex items-center justify-between border-b border-[#ddd4c3] pb-3">
                   <h3 className="text-xl text-[#213126]">Inspiration</h3>
                   <span className="text-[11px] uppercase tracking-[0.16em] text-[#80907d]">Editorial</span>
@@ -237,7 +237,7 @@ export function LivePreview() {
                     </article>
                   ))}
                 </div>
-              </section>
+              </section> */}
             </div>
           </div>
 

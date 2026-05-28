@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { ArticleProvider } from './ArticleContext';
 import { CategorySelector } from './components/CategorySelector';
 import { ArticleDraftForm } from './components/ArticleDraftForm';
@@ -5,12 +6,21 @@ import ProductScanner from './components/ProductScanner';
 import { QualityChecker } from './components/QualityChecker';
 import { PublishStatus } from './components/PublishStatus';
 import { LivePreview } from './components/LivePreview';
-import heroImage from './assets/hero.png';
+import { FormProgress } from './components/FormProgress';
+import { Toast } from './components/Toast';
 
 const topLinks = ['Produkter', 'Inspiration', 'Recept', 'Utbildningar'];
 const utilityLinks = ['Kontakt', 'Sortiment', 'Hjalpcenter'];
 
 function App() {
+  const [showToast, setShowToast] = useState(false);
+  const [toastMessage, setToastMessage] = useState('');
+
+  const handlePublishSuccess = (articleName: string) => {
+    setToastMessage(`Artikel "${articleName}" är nu publiceringsklar!`);
+    setShowToast(true);
+  };
+
   return (
     <ArticleProvider>
       <div className="min-h-screen bg-[#f4efe5] text-[#243126]">
@@ -56,7 +66,7 @@ function App() {
         </header>
 
         <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
-          <section className="mb-8 overflow-hidden rounded-[32px] border border-[#d9d1c0] bg-[#f8f4ea] shadow-[0_24px_80px_-42px_rgba(36,49,38,0.6)]">
+          {/* <section className="mb-8 overflow-hidden rounded-[32px] border border-[#d9d1c0] bg-[#f8f4ea] shadow-[0_24px_80px_-42px_rgba(36,49,38,0.6)]">
             <div className="grid gap-8 px-6 py-8 lg:grid-cols-[1.05fr_0.95fr] lg:px-10 lg:py-10">
               <div className="flex flex-col justify-center">
                 <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.24em] text-[#5f765f]">
@@ -84,7 +94,7 @@ function App() {
                 />
               </div>
             </div>
-          </section>
+          </section> */}
 
           <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1.05fr)_minmax(360px,0.95fr)]">
             <div className="space-y-6">
@@ -110,7 +120,7 @@ function App() {
             <div className="space-y-6">
               <LivePreview />
               <div className="sticky top-24">
-                <PublishStatus />
+                <PublishStatus onPublishSuccess={handlePublishSuccess} />
               </div>
             </div>
           </div>
@@ -147,6 +157,14 @@ function App() {
             </div>
           </div>
         </footer>
+
+        {/* Sticky progress footer */}
+        <FormProgress />
+
+        {/* Toast notification */}
+        {showToast && (
+          <Toast message={toastMessage} onClose={() => setShowToast(false)} />
+        )}
       </div>
     </ArticleProvider>
   );

@@ -20,7 +20,12 @@ export function ArticleProvider({ children }: { children: ReactNode }) {
   const [draft, setDraft] = useState<ArticleDraft>(INITIAL_DRAFT);
 
   const updateDraft = (updates: Partial<ArticleDraft>) => {
-    setDraft(prev => ({ ...prev, ...updates }));
+    console.log('ArticleContext: updateDraft called with:', updates);
+    setDraft(prev => {
+      const newDraft = { ...prev, ...updates };
+      console.log('ArticleContext: new draft state:', newDraft);
+      return newDraft;
+    });
   };
 
   const resetDraft = () => {

@@ -6,55 +6,70 @@ interface ProductCardProps {
 
 export default function ProductCard({ product }: ProductCardProps) {
   return (
-    <div className="bg-white rounded-lg shadow-lg p-6 max-w-md mx-auto">
+    <div className="overflow-hidden rounded-[24px] border border-[#d9d1c0] bg-[#fffdf8] shadow-[0_12px_32px_-24px_rgba(36,49,38,0.4)]">
       {product.imageUrl && (
-        <div className="mb-4">
+        <div className="border-b border-[#e4dccb] bg-[#f8f4ea] p-6">
           <img
             src={product.imageUrl}
             alt={product.name}
-            className="w-full h-48 object-contain rounded"
+            className="mx-auto h-48 w-full max-w-sm rounded-[16px] object-contain"
           />
         </div>
       )}
       
-      <div className="space-y-3">
+      <div className="space-y-4 p-6">
         <div>
-          <h2 className="text-2xl font-bold text-gray-900">{product.name}</h2>
           {product.brand && (
-            <p className="text-sm text-gray-600 mt-1">Brand: {product.brand}</p>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#5f765f]">
+              {product.brand}
+            </p>
           )}
+          <h3 className="mt-2 text-xl text-[#213126]">{product.name}</h3>
         </div>
 
         {product.description && (
-          <p className="text-gray-700">{product.description}</p>
+          <p className="text-sm leading-6 text-[#5d6f5a]">{product.description}</p>
         )}
 
-        <div className="pt-4 border-t border-gray-200 space-y-2">
-          <div className="flex justify-between">
-            <span className="text-sm font-medium text-gray-600">GTIN:</span>
-            <span className="text-sm text-gray-900 font-mono">{product.gtin}</span>
+        <div className="space-y-2.5 rounded-[16px] border border-[#e4dccb] bg-[#f8f4ea] p-4">
+          <div className="flex items-start justify-between gap-3">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#6f806d]">GTIN</span>
+            <span className="font-mono text-sm text-[#213126]">{product.gtin}</span>
           </div>
           
           {product.manufacturer && (
-            <div className="flex justify-between">
-              <span className="text-sm font-medium text-gray-600">Manufacturer:</span>
-              <span className="text-sm text-gray-900">{product.manufacturer}</span>
+            <div className="flex items-start justify-between gap-3 border-t border-[#e4dccb] pt-2.5">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#6f806d]">Tillverkare</span>
+              <span className="text-right text-sm text-[#213126]">{product.manufacturer}</span>
             </div>
           )}
           
           {product.category && (
-            <div className="flex justify-between">
-              <span className="text-sm font-medium text-gray-600">Category:</span>
-              <span className="text-sm text-gray-900">{product.category}</span>
+            <div className="flex items-start justify-between gap-3 border-t border-[#e4dccb] pt-2.5">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#6f806d]">Kategori</span>
+              <span className="text-right text-sm text-[#213126]">{product.category}</span>
             </div>
           )}
           
           {product.netContent && (
-            <div className="flex justify-between">
-              <span className="text-sm font-medium text-gray-600">Net Content:</span>
-              <span className="text-sm text-gray-900">{product.netContent}</span>
+            <div className="flex items-start justify-between gap-3 border-t border-[#e4dccb] pt-2.5">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#6f806d]">Nettovikt</span>
+              <span className="text-sm text-[#213126]">{product.netContent}</span>
             </div>
           )}
+        </div>
+
+        <div className="rounded-[16px] border border-[#c8dac5] bg-[#f0f6ef] p-4">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#5f765f]">
+            Kommer fyllas i automatiskt
+          </p>
+          <ul className="mt-2 space-y-1 text-sm text-[#5d6f5a]">
+            <li>• Leverantörens artikelnummer (GTIN)</li>
+            <li>• Artikelnamn</li>
+            <li>• Beskrivning</li>
+            {product.imageUrl && <li>• Produktbild</li>}
+            {product.netContent && <li>• Förpackningsstorlek</li>}
+          </ul>
         </div>
       </div>
     </div>
