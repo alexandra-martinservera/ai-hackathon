@@ -63,7 +63,7 @@ function calculatePublishStatus(draft: ArticleDraft): PublishStatus {
   // Category-specific requirements - simplified for XML categories
   if (draft.category) {
     // Basic required fields for all categories
-    const baseRequiredFields = ['pris', 'enhet'];
+    const baseRequiredFields = ['enhet'];
     
     baseRequiredFields.forEach(field => {
       const value = draft[field as keyof ArticleDraft];

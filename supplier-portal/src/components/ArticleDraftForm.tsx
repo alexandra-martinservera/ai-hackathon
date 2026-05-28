@@ -8,219 +8,191 @@ export function ArticleDraftForm() {
   }
 
   return (
-    <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-      <h2 className="text-xl font-semibold text-gray-900 mb-6">Artikelinformation</h2>
-      
-      <div className="space-y-6">
-        {/* Leverantörens artikelnummer */}
+    <div className="ms-card">
+      <p className="ms-card-kicker">Steg 2</p>
+      <div className="mb-6 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-2">
-            Leverantörens artikelnummer <span className="text-error-500">*</span>
+          <h2 className="ms-card-title text-[30px]">Artikelinformation</h2>
+          <p className="ms-card-copy mt-2 max-w-2xl">
+            Fyll i samma produktdetaljer som ska kunna leva pa produktsidan: namn, beskrivning, forpackning och ursprung.
+          </p>
+        </div>
+        <span className="ms-chip">{draft.categoryDisplayName || draft.category}</span>
+      </div>
+
+      <div className="space-y-6">
+        <div>
+          <label className="ms-label">
+            Leverantorens artikelnummer <span className="text-[#b2463f]">*</span>
           </label>
           <input
             type="text"
             value={draft.leverantorsArtikelnummer}
             onChange={(e) => updateDraft({ leverantorsArtikelnummer: e.target.value })}
-            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+            className="ms-input"
             placeholder="t.ex. LV-12345"
           />
-          <p className="mt-1 text-sm text-gray-500">
-            Ditt interna artikelnummer som identifierar produkten
-          </p>
+          <p className="ms-hint">Ditt interna artikelnummer som identifierar produkten</p>
         </div>
 
-        {/* Artikelnamn */}
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-2">
-            Artikelnamn <span className="text-error-500">*</span>
+          <label className="ms-label">
+            Artikelnamn <span className="text-[#b2463f]">*</span>
           </label>
           <input
             type="text"
             value={draft.artikelnamn}
             onChange={(e) => updateDraft({ artikelnamn: e.target.value })}
-            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
-            placeholder="t.ex. Ekologisk Mjölk 3%"
+            className="ms-input"
+            placeholder="t.ex. Ekologisk Mjolk 3%"
           />
         </div>
 
-        {/* Beskrivning */}
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-2">
-            Beskrivning <span className="text-error-500">*</span>
+          <label className="ms-label">
+            Beskrivning <span className="text-[#b2463f]">*</span>
           </label>
           <textarea
             value={draft.beskrivning}
             onChange={(e) => updateDraft({ beskrivning: e.target.value })}
             rows={4}
-            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
-            placeholder="Beskriv produkten i detalj. Inkludera smak, användningsområden, och andra relevanta egenskaper..."
+            className="ms-input min-h-[132px] resize-y"
+            placeholder="Beskriv produkten i detalj. Inkludera smak, anvandningsomraden, och andra relevanta egenskaper..."
           />
-          <p className="mt-1 text-sm text-gray-500">
-            {draft.beskrivning.length} tecken (minst 20 tecken rekommenderas)
-          </p>
+          <p className="ms-hint">{draft.beskrivning.length} tecken (minst 20 tecken rekommenderas)</p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {/* Pris */}
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
-              Pris (SEK) <span className="text-error-500">*</span>
-            </label>
-            <input
-              type="number"
-              step="0.01"
-              value={draft.pris || ''}
-              onChange={(e) => updateDraft({ pris: parseFloat(e.target.value) || undefined })}
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
-              placeholder="0.00"
-            />
-          </div>
-
-          {/* Enhet */}
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
-              Enhet <span className="text-error-500">*</span>
-            </label>
-            <select
-              value={draft.enhet || ''}
-              onChange={(e) => updateDraft({ enhet: e.target.value })}
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
-            >
-              <option value="">Välj enhet...</option>
-              <option value="st">Styck (st)</option>
-              <option value="kg">Kilogram (kg)</option>
-              <option value="g">Gram (g)</option>
-              <option value="l">Liter (l)</option>
-              <option value="ml">Milliliter (ml)</option>
-              <option value="förp">Förpackning</option>
-            </select>
-          </div>
+        <div>
+          <label className="ms-label">
+            Enhet <span className="text-[#b2463f]">*</span>
+          </label>
+          <select
+            value={draft.enhet || ''}
+            onChange={(e) => updateDraft({ enhet: e.target.value })}
+            className="ms-input"
+          >
+            <option value="">Valj enhet...</option>
+            <option value="st">Styck (st)</option>
+            <option value="kg">Kilogram (kg)</option>
+            <option value="g">Gram (g)</option>
+            <option value="l">Liter (l)</option>
+            <option value="ml">Milliliter (ml)</option>
+            <option value="forp">Forpackning</option>
+          </select>
         </div>
 
-        {/* Conditional fields based on category */}
         {(draft.category === 'mejeri' || draft.category === 'frukt-gront') && (
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
-              Lagerstatus <span className="text-error-500">*</span>
+            <label className="ms-label">
+              Lagerstatus <span className="text-[#b2463f]">*</span>
             </label>
             <select
               value={draft.lagerstatus || ''}
               onChange={(e) => updateDraft({ lagerstatus: e.target.value })}
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+              className="ms-input"
             >
-              <option value="">Välj status...</option>
+              <option value="">Valj status...</option>
               <option value="i-lager">I lager</option>
-              <option value="begransat">Begränsat antal</option>
+              <option value="begransat">Begransat antal</option>
               <option value="restnoterad">Restnoterad</option>
-              <option value="sasongsvara">Säsongsvara</option>
+              <option value="sasongsvara">Sasongsvara</option>
             </select>
           </div>
         )}
 
         {(draft.category === 'mejeri' || draft.category === 'bageri') && (
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
-              Allergiinformation <span className="text-error-500">*</span>
+            <label className="ms-label">
+              Allergiinformation <span className="text-[#b2463f]">*</span>
             </label>
             <textarea
               value={draft.allergiinformation || ''}
               onChange={(e) => updateDraft({ allergiinformation: e.target.value })}
               rows={2}
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
-              placeholder="t.ex. Innehåller mjölk. Kan innehålla spår av nötter."
+              className="ms-input min-h-[92px] resize-y"
+              placeholder="t.ex. Innehaller mjolk. Kan innehalla spar av notter."
             />
           </div>
         )}
 
         {(draft.category === 'kott-chark' || draft.category === 'frukt-gront') && (
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
-              Ursprungsland <span className="text-error-500">*</span>
+            <label className="ms-label">
+              Ursprungsland <span className="text-[#b2463f]">*</span>
             </label>
             <input
               type="text"
               value={draft.ursprungsland || ''}
               onChange={(e) => updateDraft({ ursprungsland: e.target.value })}
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+              className="ms-input"
               placeholder="t.ex. Sverige"
             />
           </div>
         )}
 
-        {/* Optional: Bild-URL */}
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-2">
-            Bild-URL (valfritt)
-          </label>
+          <label className="ms-label">Bild-URL (valfritt)</label>
           <input
             type="text"
             value={draft.bildUrl || ''}
             onChange={(e) => updateDraft({ bildUrl: e.target.value })}
-            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+            className="ms-input"
             placeholder="https://exempel.se/produkt.jpg"
           />
-          <p className="mt-1 text-sm text-gray-500">
-            Länk till produktbild (valfritt för MVP)
-          </p>
+          <p className="ms-hint">Lank till produktbild (valfritt for MVP)</p>
         </div>
 
-        {/* Ingredienser (för livsmedel) */}
         {(draft.category === 'livsmedel' || draft.category === 'mejeri' || draft.category === 'bageri') && (
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
-              Ingredienser (valfritt)
-            </label>
+            <label className="ms-label">Ingredienser (valfritt)</label>
             <textarea
               value={draft.ingredienser || ''}
               onChange={(e) => updateDraft({ ingredienser: e.target.value })}
               rows={2}
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
-              placeholder="MJÖLK, salt, löpe, mjölksyrakultur..."
+              className="ms-input min-h-[92px] resize-y"
+              placeholder="MJOLK, salt, lope, mjolksyrakultur..."
             />
           </div>
         )}
 
-        {/* Förpackningsstorlek */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
-              Förpackningsstorlek (valfritt)
-            </label>
+            <label className="ms-label">Forpackningsstorlek (valfritt)</label>
             <input
               type="text"
               value={draft.forpackningsstorlek || ''}
               onChange={(e) => updateDraft({ forpackningsstorlek: e.target.value })}
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+              className="ms-input"
               placeholder="t.ex. 1 liter, 500g"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
-              Antal per förpackning (valfritt)
-            </label>
+            <label className="ms-label">Antal per forpackning (valfritt)</label>
             <input
               type="number"
               value={draft.antalPerForpackning || ''}
               onChange={(e) => updateDraft({ antalPerForpackning: parseInt(e.target.value) || undefined })}
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+              className="ms-input"
               placeholder="12"
             />
           </div>
         </div>
 
-        {/* Ekologisk */}
-        <div className="flex items-center gap-2">
-          <input
-            type="checkbox"
-            id="ekologisk"
-            checked={draft.ekologisk || false}
-            onChange={(e) => updateDraft({ ekologisk: e.target.checked })}
-            className="w-4 h-4 text-primary-600 border-gray-300 rounded focus:ring-primary-500"
-          />
-          <label htmlFor="ekologisk" className="text-sm font-medium text-gray-700">
-            Ekologisk produkt
-          </label>
+        <div className="rounded-[20px] border border-[#ddd4c3] bg-[#f6f1e7] p-4">
+          <div className="flex items-center gap-3">
+            <input
+              type="checkbox"
+              id="ekologisk"
+              checked={draft.ekologisk || false}
+              onChange={(e) => updateDraft({ ekologisk: e.target.checked })}
+              className="ms-checkbox"
+            />
+            <label htmlFor="ekologisk" className="text-sm font-semibold text-[#314438]">
+              Ekologisk produkt
+            </label>
+          </div>
+          <p className="ms-hint">Visas i previewn som en gron certifieringsmarkor i produktbilden och detaljlistan.</p>
         </div>
       </div>
     </div>

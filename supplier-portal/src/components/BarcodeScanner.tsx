@@ -44,11 +44,11 @@ export default function BarcodeScanner({
             fps: 10,
             qrbox: { width: 300, height: 200 },
           },
-          (decodedText) => {
+          (decodedText: string) => {
             onScanSuccess(decodedText);
             stopScanner();
           },
-          (errorMessage) => {
+          (errorMessage: string) => {
             // Ignore frequent scan errors
             if (onScanError && !errorMessage.includes('NotFoundException')) {
               onScanError(errorMessage);

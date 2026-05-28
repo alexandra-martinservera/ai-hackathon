@@ -26,6 +26,7 @@ export interface QualityIssue {
 export interface ArticleDraft {
   leverantorsArtikelnummer: string;
   category?: ArticleCategory;
+  categoryDisplayName?: string; // Display name for the selected category
   artikelnamn: string;
   beskrivning: string;
   pris?: number;
