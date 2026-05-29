@@ -11,7 +11,7 @@ export function ArticleDraftForm() {
           <h2 className="ms-card-title text-[30px]">Artikelinformation</h2>
           <p className="ms-card-copy mt-2 max-w-2xl">
             {draft.category 
-              ? 'Fyll i samma produktdetaljer som ska kunna leva pa produktsidan: namn, beskrivning, forpackning och ursprung.'
+              ? 'Fyll i samma produktdetaljer som ska kunna leva på produktsidan: namn, beskrivning, förpackning och ursprung.'
               : 'Välj en kategori ovan eller skanna en produkt för att börja.'
             }
           </p>
@@ -56,7 +56,7 @@ export function ArticleDraftForm() {
             onChange={(e) => updateDraft({ beskrivning: e.target.value })}
             rows={4}
             className="ms-input min-h-[132px] resize-y"
-            placeholder="Beskriv produkten i detalj. Inkludera smak, anvandningsomraden, och andra relevanta egenskaper..."
+            placeholder="Beskriv produkten i detalj. Inkludera smak, användningsområden, och andra relevanta egenskaper..."
           />
           <p className="ms-hint">{draft.beskrivning.length} tecken (minst 20 tecken rekommenderas)</p>
         </div>
@@ -70,13 +70,13 @@ export function ArticleDraftForm() {
             onChange={(e) => updateDraft({ enhet: e.target.value })}
             className="ms-input"
           >
-            <option value="">Valj enhet...</option>
+            <option value="">Välj enhet...</option>
             <option value="st">Styck (st)</option>
             <option value="kg">Kilogram (kg)</option>
             <option value="g">Gram (g)</option>
             <option value="l">Liter (l)</option>
             <option value="ml">Milliliter (ml)</option>
-            <option value="forp">Forpackning</option>
+            <option value="forp">Förpackning</option>
           </select>
         </div>
 
@@ -90,11 +90,11 @@ export function ArticleDraftForm() {
               onChange={(e) => updateDraft({ lagerstatus: e.target.value })}
               className="ms-input"
             >
-              <option value="">Valj status...</option>
+              <option value="">Välj status...</option>
               <option value="i-lager">I lager</option>
-              <option value="begransat">Begransat antal</option>
+              <option value="begransat">Begränsat antal</option>
               <option value="restnoterad">Restnoterad</option>
-              <option value="sasongsvara">Sasongsvara</option>
+              <option value="sasongsvara">Säsongsvara</option>
             </select>
           </div>
         )}
@@ -109,7 +109,7 @@ export function ArticleDraftForm() {
               onChange={(e) => updateDraft({ allergiinformation: e.target.value })}
               rows={2}
               className="ms-input min-h-[92px] resize-y"
-              placeholder="t.ex. Innehaller mjolk. Kan innehalla spar av notter."
+              placeholder="t.ex. Innehåller mjölk. Kan innehålla spår av nötter."
             />
           </div>
         )}
@@ -138,7 +138,7 @@ export function ArticleDraftForm() {
             className="ms-input"
             placeholder="https://exempel.se/produkt.jpg"
           />
-          <p className="ms-hint">Lank till produktbild (valfritt for MVP)</p>
+          <p className="ms-hint">Länk till produktbild (valfritt för MVP)</p>
         </div>
 
         {(draft.category === 'livsmedel' || draft.category === 'mejeri' || draft.category === 'bageri') && (
@@ -149,14 +149,14 @@ export function ArticleDraftForm() {
               onChange={(e) => updateDraft({ ingredienser: e.target.value })}
               rows={2}
               className="ms-input min-h-[92px] resize-y"
-              placeholder="MJOLK, salt, lope, mjolksyrakultur..."
+              placeholder="MJÖLK, salt, löpe, mjölksyrakultur..."
             />
           </div>
         )}
 
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
           <div>
-            <label className="ms-label">Forpackningsstorlek (valfritt)</label>
+            <label className="ms-label">Förpackningsstorlek (valfritt)</label>
             <input
               type="text"
               value={draft.forpackningsstorlek || ''}
@@ -167,7 +167,7 @@ export function ArticleDraftForm() {
           </div>
 
           <div>
-            <label className="ms-label">Antal per forpackning (valfritt)</label>
+            <label className="ms-label">Antal per förpackning (valfritt)</label>
             <input
               type="number"
               value={draft.antalPerForpackning || ''}
@@ -191,7 +191,7 @@ export function ArticleDraftForm() {
               Ekologisk produkt
             </label>
           </div>
-          <p className="ms-hint">Visas i previewn som en gron certifieringsmarkor i produktbilden och detaljlistan.</p>
+          <p className="ms-hint">Visas i previewn som en grön certifieringsmärkning i produktbilden och detaljlistan.</p>
         </div>
       </div>
     </div>

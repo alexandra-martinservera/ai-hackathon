@@ -35,7 +35,7 @@ export function PublishStatus({ onPublishSuccess }: PublishStatusProps) {
             </svg>
             <div>
               <div className="font-semibold text-[#1f3f2d]">Redo att publicera!</div>
-              <div className="text-sm text-[#46614e]">Alla krav ar uppfyllda</div>
+              <div className="text-sm text-[#46614e]">Alla krav är uppfyllda</div>
             </div>
           </div>
         ) : (
@@ -46,9 +46,9 @@ export function PublishStatus({ onPublishSuccess }: PublishStatusProps) {
             <div>
               <div className="font-semibold text-[#213126]">Ej publiceringsklar</div>
               <div className="text-sm text-[#5e6f5d]">
-                {publishStatus.missingFields.length > 0 && `${publishStatus.missingFields.length} falt saknas. `}
+                {publishStatus.missingFields.length > 0 && `${publishStatus.missingFields.length} fält saknas. `}
                 {publishStatus.qualityIssues.filter((i) => i.type === 'error').length > 0 &&
-                  `${publishStatus.qualityIssues.filter((i) => i.type === 'error').length} fel maste atgardas.`}
+                  `${publishStatus.qualityIssues.filter((i) => i.type === 'error').length} fel måste åtgärdas.`}
               </div>
             </div>
           </div>
@@ -63,7 +63,7 @@ export function PublishStatus({ onPublishSuccess }: PublishStatusProps) {
         <div className="ms-muted-divider pt-4">
           <div className="space-y-2 text-xs text-[#647562]">
             <div className="flex justify-between">
-              <span>Obligatoriska falt:</span>
+              <span>Obligatoriska fält:</span>
               <span className="font-semibold text-[#314438]">
                 {publishStatus.missingFields.length === 0 ? '✓ Klart' : `${publishStatus.missingFields.length} kvar`}
               </span>
@@ -72,15 +72,15 @@ export function PublishStatus({ onPublishSuccess }: PublishStatusProps) {
               <span>Kvalitetskontroll:</span>
               <span className="font-semibold text-[#314438]">
                 {publishStatus.qualityIssues.filter((i) => i.type === 'error').length === 0
-                  ? '✓ Godkand'
+                  ? '✓ Godkänd'
                   : `${publishStatus.qualityIssues.filter((i) => i.type === 'error').length} fel`}
               </span>
             </div>
             {publishStatus.qualityIssues.filter((i) => i.type === 'warning').length > 0 && (
               <div className="flex justify-between text-[#8a6720]">
-                <span>Forbattringar:</span>
+                <span>Förbättringar:</span>
                 <span className="font-semibold">
-                  {publishStatus.qualityIssues.filter((i) => i.type === 'warning').length} forslag
+                  {publishStatus.qualityIssues.filter((i) => i.type === 'warning').length} förslag
                 </span>
               </div>
             )}

@@ -47,10 +47,6 @@ function App() {
                   martin&servera leverantor
                 </p>
                 <h1 className="text-3xl text-[#213126] sm:text-4xl">Leverantorsportal</h1>
-                <p className="mt-2 max-w-2xl text-sm leading-6 text-[#61705d]">
-                  Skapa en produktsida som ligger visuellt nara martinservera.se med samma lugna typografi,
-                  ljusa produktytor och grona handelsmarkorer.
-                </p>
               </div>
               <div className="flex items-center gap-3 self-start rounded-full border border-[#d6cfbf] bg-[#fffdf8] px-4 py-3 text-sm text-[#41513f] shadow-sm">
                 <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -101,11 +97,11 @@ function App() {
               <section className="overflow-hidden rounded-[28px] border border-[#d9d1c0] bg-[#fffdf8] shadow-[0_18px_40px_-30px_rgba(36,49,38,0.45)]">
                 <div className="border-b border-[#e4dccb] px-6 py-5">
                   <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#5f765f]">
-                    Streckkodsskanner
+                    Produktinformation
                   </p>
-                  <h2 className="mt-2 text-2xl text-[#213126]">Skanna in artikel med kamera</h2>
+                  <h2 className="mt-2 text-2xl text-[#213126]">Lägg till produkt</h2>
                   <p className="mt-2 max-w-2xl text-sm leading-6 text-[#61705d]">
-                    Starta kameran, lasa av artikelns GTIN och hamta produktinformation innan du fyller i resten av utkastet.
+                    Välj hur du vill ladda in produktinformation: skanna streckkod, ladda upp bild eller beskriv produkten med text.
                   </p>
                 </div>
                 <div className="px-2 py-2 sm:px-3 sm:py-3">
@@ -134,7 +130,7 @@ function App() {
               </p>
               <h2 className="text-3xl text-[#f8f4ec]">Ett enklare steg mellan artikelutkast och publiceringsklar produkt.</h2>
               <p className="mt-3 max-w-2xl text-sm leading-7 text-[#d8e0d5]">
-                Portalen samlar kategori, innehall, kvalitetskontroll och produktpreview i samma arbetsyta.
+                Portalen samlar kategori, innehåll, kvalitetskontroll och produktpreview i samma arbetsyta.
                 Publicering till e-handeln sker fortfarande separat efter markering som klar.
               </p>
             </div>
@@ -151,7 +147,7 @@ function App() {
                 </div>
                 <div className="flex items-center justify-between">
                   <span>Status</span>
-                  <span>Redo for handoff</span>
+                  <span>Redo för handoff</span>
                 </div>
               </div>
             </div>

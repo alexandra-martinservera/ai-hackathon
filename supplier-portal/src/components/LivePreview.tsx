@@ -1,19 +1,13 @@
 import { useArticle } from '../ArticleContext';
 import heroImage from '../assets/hero.png';
 
-const inspirationCards = [
-  'Gladje och smak i fokus pa restaurang Oceana',
-  'Gor din egen pasklilj',
-  'Vart eget julbord',
-];
-
 export function LivePreview() {
   const { draft } = useArticle();
   const productImage = draft.bildUrl || heroImage;
   const details = [
-    ['Varumarke', draft.artikelnamn || 'Ej angivet'],
+    ['Varumärke', draft.artikelnamn || 'Ej angivet'],
     ['Enhet', draft.enhet || 'Ej angivet'],
-    ['Forpackning', draft.forpackningsstorlek || 'Ej angivet'],
+    ['Förpackning', draft.forpackningsstorlek || 'Ej angivet'],
     ['Ursprungsland', draft.ursprungsland || 'Ej angivet'],
     ['Antal/fp', draft.antalPerForpackning ? String(draft.antalPerForpackning) : 'Ej angivet'],
     ['Artikelnummer', draft.leverantorsArtikelnummer || 'Ej angivet'],
@@ -22,14 +16,17 @@ export function LivePreview() {
   if (!draft.category || !draft.artikelnamn) {
     return (
       <div className="ms-card">
-        <p className="ms-card-kicker">Produktpreview</p>
-        <h2 className="ms-card-title mb-4 text-[30px]">Forhandsvisning</h2>
+        <p className="ms-card-kicker">Steg 3</p>
+        <h2 className="ms-card-title mb-4 text-[30px]">E-handelsförhandsvisning</h2>
+        <p className="ms-card-copy mb-6 max-w-2xl">
+          Så här kommer din produkt att visas på martinservera.se när den är publicerad.
+        </p>
         <div className="py-12 text-center text-[#8a9587]">
           <svg className="mx-auto mb-4 h-16 w-16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
           </svg>
-          <p>Fyll i artikelnamn for att se forhandsvisning</p>
+          <p>Fyll i artikelnamn för att se förhandsvisning</p>
         </div>
       </div>
     );
@@ -39,8 +36,9 @@ export function LivePreview() {
     <div className="ms-card overflow-hidden p-0">
       <div className="flex items-center justify-between border-b border-[#ddd4c3] px-6 py-5">
         <div>
-          <p className="ms-card-kicker mb-2">Produktpreview</p>
-          <h2 className="ms-card-title text-[30px]">martinservera.se</h2>
+          <p className="ms-card-kicker mb-2">Steg 3 • E-handelsförhandsvisning</p>
+          <h2 className="text-xl font-semibold text-[#213126]">martinservera.se</h2>
+          <p className="mt-1 text-xs text-[#61705d]">Så här kommer produkten att visas i e-handeln</p>
         </div>
         <span className="ms-chip">Live preview</span>
       </div>
@@ -71,13 +69,13 @@ export function LivePreview() {
               <div className="rounded-[22px] border border-[#d7decf] bg-[#edf4ed] p-4 text-sm text-[#46614e]">
                 <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#2d5a43]">Regional producent</div>
                 <div className="mt-2 font-semibold text-[#1f3f2d]">Demo AB</div>
-                <div className="mt-1">Visa mer fra denna avsandare</div>
+                <div className="mt-1">Visa mer från denna avsändare</div>
               </div>
             </div>
 
             <div className="space-y-6">
               <div className="text-xs uppercase tracking-[0.16em] text-[#8a9587]">
-                Fryst | {draft.leverantorsArtikelnummer || 'Artikelnummer saknas'}
+                Artikelnummer: {draft.leverantorsArtikelnummer || 'Artikelnummer saknas'}
               </div>
 
               <div>
@@ -88,16 +86,8 @@ export function LivePreview() {
               </div>
 
               <p className="max-w-xl text-sm leading-7 text-[#536350]">
-                {draft.beskrivning || 'Beskrivningen visas har och far samma redaktionella ton som i referensen.'}
+                {draft.beskrivning || 'Beskrivningen visas här och får samma redaktionella ton som i referensen.'}
               </p>
-
-              <div className="grid gap-4 md:grid-cols-[1fr_auto] md:items-end">
-                <div>
-                  <label className="ms-label">Logga in och kop</label>
-                  <input type="text" className="ms-input" placeholder="Skriv antal eller kundnummer" readOnly />
-                </div>
-                <button className="ms-button-secondary whitespace-nowrap">Logga in</button>
-              </div>
 
               {draft.lagerstatus && (
                 <div>
@@ -122,11 +112,11 @@ export function LivePreview() {
                         <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 20 20">
                           <path fillRule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
                         </svg>
-                        Begransat antal
+                        Begränsat antal
                       </>
                     )}
                     {draft.lagerstatus === 'restnoterad' && 'Restnoterad'}
-                    {draft.lagerstatus === 'sasongsvara' && 'Sasongsvara'}
+                    {draft.lagerstatus === 'sasongsvara' && 'Säsongsvara'}
                   </span>
                 </div>
               )}
@@ -142,7 +132,7 @@ export function LivePreview() {
                     <p className="text-xs uppercase tracking-[0.12em] text-[#7f8d7b]">Pris exkl. moms</p>
                     {draft.antalPerForpackning && (
                       <p className="text-xs text-[#61705d]">
-                        {draft.antalPerForpackning} {draft.enhet} per forpackning
+                        {draft.antalPerForpackning} {draft.enhet} per förpackning
                       </p>
                     )}
                   </div>
@@ -155,7 +145,7 @@ export function LivePreview() {
                 <div className="flex gap-3">
                   <input type="number" defaultValue="1" min="1" className="ms-input w-24 text-center" />
                   <button disabled={!draft.pris} className="ms-button-primary flex-1 rounded-[16px]">
-                    Lagg i varukorg
+                    Lägg i varukorg
                   </button>
                 </div>
                 {draft.minstaOrderkvantitet && (
@@ -172,7 +162,7 @@ export function LivePreview() {
               <div className="flex gap-6 border-b border-[#ddd4c3] text-sm">
                 <button className="border-b-2 border-[#2d5a43] px-1 py-3 font-semibold text-[#2d5a43]">Detaljer</button>
                 <button className="px-1 py-3 font-medium text-[#7a8976]">Egenskaper</button>
-                <button className="px-1 py-3 font-medium text-[#7a8976]">Hallbarhet</button>
+                <button className="px-1 py-3 font-medium text-[#7a8976]">Hållbarhet</button>
               </div>
             </div>
 
@@ -196,7 +186,7 @@ export function LivePreview() {
                 <section>
                   <div className="mb-4 flex items-center justify-between border-b border-[#ddd4c3] pb-3">
                     <h3 className="text-xl text-[#213126]">Kompletterande information</h3>
-                    <span className="text-[11px] uppercase tracking-[0.16em] text-[#80907d]">Falkdata</span>
+                    <span className="text-[11px] uppercase tracking-[0.16em] text-[#80907d]">Fältdata</span>
                   </div>
                   <p className="rounded-[20px] border border-[#ddd4c3] bg-[#f7f3ea] p-4 text-sm leading-7 text-[#536350]">
                     {draft.ingredienser}
@@ -211,7 +201,7 @@ export function LivePreview() {
                       <path fillRule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
                     </svg>
                     <div>
-                      <h4 className="mb-1 text-sm font-semibold text-[#7f5a10]">Innehallsforteckning</h4>
+                      <h4 className="mb-1 text-sm font-semibold text-[#7f5a10]">Innehållsförteckning</h4>
                       <p className="text-sm text-[#886922]">{draft.allergiinformation}</p>
                     </div>
                   </div>
@@ -243,7 +233,7 @@ export function LivePreview() {
 
           <div className="border-t border-[#ddd4c3] bg-[#f7f3ea] px-6 py-3">
             <p className="text-center text-xs uppercase tracking-[0.12em] text-[#7f8d7b]">
-              Forhandsvisning av hur produkten visas pa martinservera.se
+              Förhandsvisning av hur produkten visas på martinservera.se
             </p>
           </div>
         </div>
