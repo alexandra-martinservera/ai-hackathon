@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color: #243126;
+    background-color: #f4efe5;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-[#f4efe5] text-[#243126] antialiased;
+    font-family: "Segoe UI", Arial, sans-serif;
+  }
+
+  #root {
+    @apply min-h-screen;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: Georgia, "Times New Roman", serif;
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    @apply bg-[#b9d1bb] text-[#173223];
+  }
+}
+
+@layer components {
+  .ms-card {
+    @apply rounded-[24px] border border-[#d9d1c0] bg-[#fbf8f1] p-6 shadow-[0_18px_50px_-35px_rgba(36,49,38,0.55)];
+  }
+
+  .ms-card-kicker {
+    @apply mb-3 text-[11px] font-semibold uppercase tracking-[0.24em] text-[#5f765f];
+  }
+
+  .ms-card-title {
+    @apply text-[28px] leading-tight text-[#213126];
+  }
+
+  .ms-card-copy {
+    @apply text-sm leading-6 text-[#61705d];
+  }
+
+  .ms-label {
+    @apply mb-2 block text-[11px] font-semibold uppercase tracking-[0.18em] text-[#52634e];
+  }
+
+  .ms-hint {
+    @apply mt-2 text-xs leading-5 text-[#70816f];
+  }
+
+  .ms-input {
+    @apply w-full rounded-[14px] border border-[#cfc5b3] bg-[#fffdfa] px-4 py-3 text-sm text-[#213126] outline-none transition focus:border-[#56705b] focus:ring-2 focus:ring-[#dbe8da];
+  }
+
+  .ms-checkbox {
+    @apply h-4 w-4 rounded border-[#b8b09f] text-[#2d5a43] focus:ring-[#dbe8da];
+  }
+
+  .ms-chip {
+    @apply inline-flex items-center rounded-full border border-[#c9d8c9] bg-[#edf4ed] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#2d5a43];
+  }
+
+  .ms-muted-divider {
+    @apply border-t border-[#ddd4c3];
+  }
+
+  .ms-button-primary {
+    @apply inline-flex items-center justify-center rounded-full bg-[#2d5a43] px-5 py-3 text-sm font-semibold text-[#f8f4ec] transition hover:bg-[#234836] disabled:cursor-not-allowed disabled:bg-[#bcc7bb] disabled:text-[#f8f4ec];
+  }
+
+  .ms-button-secondary {
+    @apply inline-flex items-center justify-center rounded-full border border-[#bdb3a1] bg-transparent px-5 py-3 text-sm font-semibold text-[#314438] transition hover:border-[#7c8f79] hover:bg-[#f3eee4];
+  }
+}
+
+@layer utilities {
+  @keyframes slide-in-from-top {
+    from {
+      opacity: 0;
+      transform: translateY(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-slide-in-from-top {
+    animation: slide-in-from-top 0.3s ease-out;
+  }
+}
